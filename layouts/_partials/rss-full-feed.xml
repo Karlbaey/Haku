@@ -29,7 +29,7 @@
   <channel>
     <title>{{ $title }} - 全文</title>
     <link>{{ $site.BaseURL }}</link>
-    <description>{{ $description }} - 全文 RSS，包含最新文章的完整内容</description>
+    <description>{{ $description }} - 全文 RSS - 包含最新文章的完整内容</description>
     <generator>Hugo</generator>
     <language>{{ $seo.languageCode }}</language>
     {{- with $lastBuildDate }}
@@ -44,6 +44,7 @@
       <link>{{ .Permalink }}</link>
       <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
       <guid>{{ .Permalink }}</guid>
+      <dc:creator><![CDATA[Karlbaey]]></dc:creator>
       <description>{{ printf "<![CDATA[%s]]>" .Content | safeHTML }}</description>
       {{- range .GetTerms "tags" }}
       <category>{{ .LinkTitle }}</category>
