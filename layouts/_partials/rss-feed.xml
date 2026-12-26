@@ -1,5 +1,4 @@
 {{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>\n" | safeHTML }}
-{{ printf "<?xml-stylesheet type=\"text/xsl\" href=%q?>\n" ("feed.xsl" | relURL) | safeHTML }}
 {{- $page := . -}}
 {{- $site := .Site -}}
 {{- $seo := partial "seo-context.html" (dict "page" $page) | transform.Unmarshal -}}
@@ -10,22 +9,26 @@
 {{- else -}}
   {{- $pages = $page.RegularPages -}}
 {{- end -}}
-{{- $pages = $pages.ByDate.Reverse -}}
+{{- $limit := $site.Params.rss.fullContentLimit | default 10 -}}
+{{- if ne $limit 0 -}}
+  {{- $pages = $pages.ByDate.Reverse | first $limit -}}
+{{- else -}}
+  {{- $pages = $pages.ByDate.Reverse -}}
+{{- end -}}
 {{- $title := $seo.title -}}
 {{- $description := $seo.description -}}
-{{- $excerptLength := $site.Params.posts.excerptLength | default 140 -}}
 {{- $self := "" -}}
-{{- with $page.OutputFormats.Get "RSS" -}}
+{{- with $page.OutputFormats.Get "FullRSS" -}}
   {{- $self = .Permalink -}}
 {{- end -}}
 {{- $lastBuildDate := "" -}}
 {{- with index $pages 0 -}}
   {{- $lastBuildDate = (.Lastmod | default .Date).Format "Mon, 02 Jan 2006 15:04:05 -0700" -}}
 {{- end -}}
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org">
   <channel>
     <title>{{ $title }}</title>
-    <link>{{ $page.Permalink }}</link>
+    <link>{{ $site.BaseURL }}</link>
     <description>{{ $description }}</description>
     <generator>Hugo</generator>
     <language>{{ $seo.languageCode }}</language>
@@ -35,30 +38,14 @@
     {{- with $self }}
     <atom:link href="{{ . }}" rel="self" type="application/rss+xml" />
     {{- end }}
-    {{- $fullRSS := "" -}}
-    {{- with $page.OutputFormats.Get "FullRSS" -}}
-      {{- $fullRSS = .Permalink -}}
-    {{- end -}}
-    {{- with $fullRSS }}
-    <atom:link href="{{ . }}" rel="alternate" type="application/rss+xml" title="全文 RSS" />
-    {{- end }}
-    {{- with $seo.faviconURL }}
-    <image>
-      <url>{{ . }}</url>
-      <title>{{ $site.Title }}</title>
-      <link>{{ $site.Home.Permalink }}</link>
-    </image>
-    {{- end }}
     {{- range $pages }}
     <item>
       <title>{{ .Title }}</title>
       <link>{{ .Permalink }}</link>
       <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
       <guid>{{ .Permalink }}</guid>
-      {{- $itemDescription := .Description | default (.Summary | plainify | htmlUnescape | strings.TrimSpace | truncate $excerptLength) -}}
-      {{- with $itemDescription }}
-      <description>{{ . | transform.XMLEscape }}</description>
-      {{- end }}
+      <dc:creator>Karlbaey</dc:creator>
+      <description>{{ printf "<![CDATA[%s]]>" .Content | safeHTML }}</description>
       {{- range .GetTerms "tags" }}
       <category>{{ .LinkTitle }}</category>
       {{- end }}

@@ -3,8 +3,7 @@
 {{ $labels := dict "giscus" "Giscus" "sodesu" "Sodesu" "linuxdo" "LINUX DO" }}
 
 {{/* providers 数组同时决定启用哪些提供者、以及评论区标签从左到右的顺序,
-     数组第一项就是默认展开的提供者。名称必须与 $labels 的键严格一致(小写),
-     不做大小写、空格或别名归一化。 */}}
+     数组第一项就是默认展开的提供者。名称必须与 $labels 的键严格一致 */}}
 {{ $providers := slice }}
 {{ range $comments.providers }}
   {{ if and (isset $labels .) (not (in $providers .)) }}
@@ -16,7 +15,6 @@
 {{ $sodesu := $comments.sodesu }}
 {{ $linuxdo := $comments.linuxdo }}
 
-{{/* 列进 providers 的提供者必须配置完整,缺项直接报错中断构建。 */}}
 {{ if in $providers "giscus" }}
   {{ if not $giscus }}
     {{ erroridf "comments-giscus-missing" "comments: providers 中包含 giscus,但缺少 [params.comments.giscus] 配置。" }}
@@ -94,8 +92,6 @@
     {{ if not (strings.HasSuffix $discourseUrl "/") }}
       {{ $discourseUrl = printf "%s/" $discourseUrl }}
     {{ end }}
-    {{/* 不能用 default:false —— false 在 Hugo 里算空值,会把 fullApp = false 吃掉;
-         也不能用 isset:站点参数的键会被 Hugo 转成小写,isset 永远匹配不上 fullApp。 */}}
     {{ if ne $linuxdo.fullApp nil }}
       {{ $fullApp = $linuxdo.fullApp }}
     {{ end }}

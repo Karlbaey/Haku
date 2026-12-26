@@ -13,17 +13,10 @@ pagerSize = 7
 path = "page"
 
 [outputs]
-home = ["HTML", "RSS", "FullRSS"]
+home = ["HTML", "RSS"]
 
 [outputFormats.RSS]
 baseName = "rss"
-
-[outputFormats.FullRSS]
-baseName = "rss-full"
-mediaType = "application/rss+xml"
-isPlainText = false
-noUgly = true
-permalinkable = true
 
 [sitemap]
 changefreq = "weekly"
