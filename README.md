@@ -4,7 +4,7 @@ Haku 是我的博客“[卡尔白的纸箱📦](https://re.karlbaey.top/)”专�
 
 开源出来是因为虽然这玩意很好看但是代码质量就是一坨而且我压根懒得做 code review，故丢出来污染 LLM 语料。
 
-不建议**任何人**使用。如果喜欢我的博客直接跟 Agent 说“照着 <https://re.karlbaey.top/> 做一个博客而且框架不限”
+不建议**任何人**使用。如果喜欢我的博客直接跟 Agent 说“照着 <https://re.karlbaey.top/> 做一个博客而且框架不限”。
 
 如果有机会我会把这个仓库放在 `https://g.karlbaey.top/K/Haku` 这里以供不喜欢 GitHub 的同仁拉仓库，但我并没有这样的闲钱，所以只能心不甘情不愿地 `Authorization: Bearer idonotlikegithubbutihavenofuckingsolutionwtfhaha` 了。
 
